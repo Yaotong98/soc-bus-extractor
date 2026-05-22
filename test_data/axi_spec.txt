@@ -1,0 +1,34 @@
+# AXI4 Protocol Specification (Simplified)
+
+## Overview
+AXI4 (Advanced eXtensible Interface) is a burst-capable bus protocol
+supporting separate read and write data channels.
+
+## Key Features
+- Separate read/write address channels
+- Burst transfers up to 256 beats
+- 64-bit data bus width
+- Out-of-order transaction completion
+- Outstanding transaction support (up to 16)
+
+## Transaction Types
+- read: Master reads data from slave
+- write: Master writes data to slave
+- read-write: Bidirectional access (mapped to separate read/write channels)
+
+## Address Space
+- 32-bit or 64-bit addressing
+- Byte-addressable
+- Support for narrow transfers within burst
+
+## Signal Interface
+- AW channel: Write address
+- W channel: Write data
+- B channel: Write response
+- AR channel: Read address
+- R channel: Read data
+
+## Constraints
+- All accesses must respect power domain boundaries
+- Security level checks performed at interconnect
+- Low-power mode restrictions apply per peripheral
